@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nando Comics — Just a Quick Break…</title>
-<meta name="description" content="Nando Comics: Nando (Fernando) wears his orange helmet to ask Cielo for a break at the store.">
+<title>Nando Comics</title>
+<meta name="description" content="Nando Comics.">
 <style>
   :root { --paper:#f7f1e3; --ink:#22201a; --blue:#2f7fc1; --orange:#e86a1c; --pink:#e88a8a; }
   * { box-sizing:border-box; }
@@ -37,11 +37,7 @@
 <body>
 <header>
   <h1>Nando Comics</h1>
-  <p class="tagline">Nando (Fernando) works at the store — and he only puts on his <b>orange helmet</b> when he asks Cielo for a break. Just in case.</p>
 </header>
-<nav>
-  <a href="#latest">Latest</a> · <a href="#meet-nando">Meet Nando</a>
-</nav>
 <main>
   <article class="strip" id="latest">
     <span class="badge">★ Latest</span>
@@ -52,16 +48,7 @@
     <p class="caption">“Just a quick break, Cielo?” — “Sure, take a break to sweep the floor.” — “Oh, wonderful… sweeping. My favorite kind of break.”</p>
   </article>
 
-  <section class="about" id="meet-nando">
-    <h2>Meet Nando</h2>
-    <img src="about-nando.webp" alt="Character sheet for Nando (Fernando): bald, black glasses, gray beard and mustache, pink polo shirt. Warm and funny, loves casual nights out and comfy pajamas." loading="lazy">
-    <p class="hint">Tap the character sheet to view it full-size.</p>
-    <p><strong>Nando (Fernando)</strong> — bald, black glasses, gray beard, pink polo. Warm and funny. He never agrees — he just complains nicely, then gives up. And he always wears the helmet before he asks.</p>
-  </section>
 </main>
-<footer>
-  Nando Comics — a family joke, drawn with love. New strips appear here first.
-</footer>
 
 <dialog id="lightbox">
   <img id="lightbox-img" src="" alt="">
@@ -70,7 +57,7 @@
 <script>
   var dlg = document.getElementById('lightbox');
   var dlgImg = document.getElementById('lightbox-img');
-  document.querySelectorAll('article.strip img, section.about img').forEach(function (img) {
+  document.querySelectorAll('article.strip img').forEach(function (img) {
     img.addEventListener('click', function () {
       dlgImg.src = img.src;
       dlgImg.alt = img.alt;
