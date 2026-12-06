@@ -6,11 +6,13 @@
 <title>Nando Comics</title>
 <meta name="description" content="Nando Comics.">
 <style>
+  @font-face { font-family:'Bangers'; src:url('fonts/Bangers-Regular.ttf') format('truetype'); font-display:swap; }
   :root { --paper:#f7f1e3; --ink:#22201a; --blue:#2f7fc1; --orange:#e86a1c; --pink:#e88a8a; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:Georgia, "Times New Roman", serif; background:var(--paper); color:var(--ink); line-height:1.5; }
-  header { text-align:center; padding:2.2rem 1rem 1rem; border-bottom:4px solid var(--ink); background:#fff8e7; }
-  h1 { font-family:"Arial Black", Arial, sans-serif; font-size:clamp(2.2rem, 8vw, 4rem); color:var(--blue); letter-spacing:.02em; margin:0; text-transform:uppercase; -webkit-text-stroke:1px #173f61; }
+  header { display:flex; align-items:center; justify-content:center; gap:1rem; padding:1rem 1rem .8rem; border-bottom:4px solid var(--ink); background:#fff8e7; }
+  .header-face { width:clamp(84px, 17vw, 140px); height:auto; display:block; }
+  h1 { font-family:'Bangers', "Arial Black", Arial, sans-serif; font-size:clamp(2.8rem, 9vw, 4.6rem); color:var(--blue); letter-spacing:.04em; margin:0; text-transform:uppercase; -webkit-text-stroke:1px #173f61; }
   main { max-width:900px; margin:0 auto; padding:1rem 1rem 3rem; }
   article.strip { background:#fffdf6; border:3px solid var(--ink); border-radius:6px; padding:1rem; margin:0 0 2rem; box-shadow:4px 4px 0 rgba(0,0,0,.15); }
   article.strip img { width:100%; height:auto; display:block; border:2px solid var(--ink); border-radius:4px; cursor:zoom-in; }
@@ -24,6 +26,7 @@
 </head>
 <body>
 <header>
+  <img class="header-face" src="assets/nando-head.webp" alt="Nando smiling">
   <h1>Nando Comics</h1>
 </header>
 <main>
