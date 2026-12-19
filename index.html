@@ -100,13 +100,14 @@
     filter:drop-shadow(2px 2px 0 rgba(38,34,26,.5));}
   footer{text-align:center; font-family:Arial,sans-serif; font-weight:700;
     padding:0 1rem 2.6rem; opacity:.75;}
-  .confetti{position:fixed; width:10px; height:14px; z-index:60; pointer-events:none; border-radius:2px;}
+  .confetti{position:fixed; z-index:60; pointer-events:none; border-radius:3px; box-shadow:1px 1px 0 rgba(38,34,26,.25);}
   dialog#lightbox{border:none; padding:0; background:transparent; max-width:96vw;}
   dialog#lightbox::backdrop{background:rgba(0,0,0,.88);}
   dialog#lightbox img{max-width:96vw; max-height:90vh; width:auto; height:auto; display:block; margin:0 auto;}
   dialog#lightbox[open] img{animation:lightbox-pop .48s cubic-bezier(.2,1.5,.4,1);}
-  @keyframes lightbox-pop{0%{transform:scale(.72) rotate(-2.5deg); opacity:0;}
-    60%{transform:scale(1.04) rotate(.6deg); opacity:1;}
+  @keyframes lightbox-pop{0%{transform:scale(.6) rotate(-4deg); opacity:0;}
+    55%{transform:scale(1.09) rotate(1.2deg); opacity:1;}
+    75%{transform:scale(.98) rotate(-.5deg);}
     100%{transform:scale(1) rotate(0); opacity:1;}}
   dialog#lightbox[open]::backdrop{animation:backdrop-in .3s ease;}
   @keyframes backdrop-in{from{opacity:0;} to{opacity:1;}}
@@ -253,13 +254,18 @@
     var colors = [theme.accent, theme.accent2, theme.burst, '#2e9e5b', '#d94f70'];
     for (var i=0;i<(n||36);i++){
       var c = document.createElement('div'); c.className='confetti';
+      var size = 12 + Math.random()*16;
+      c.style.width = size+'px';
+      c.style.height = (Math.random()<0.35 ? size : size*1.5)+'px';
+      if (Math.random()<0.35) c.style.borderRadius = '50%';
       c.style.background = pick(colors); c.style.left = x+'px'; c.style.top = y+'px';
       (parent || document.body).appendChild(c);
-      var dx = (Math.random()-0.5)*420, dy = -(Math.random()*260+60), rot = Math.random()*720-360;
+      var dx = (Math.random()-0.5)*640, dy = -(Math.random()*380+80), rot = Math.random()*1080-540;
       c.animate([
-        {transform:'translate(0,0) rotate(0deg)', opacity:1},
-        {transform:'translate('+dx+'px,'+(dy+340)+'px) rotate('+rot+'deg)', opacity:0}
-      ], {duration: 1100+Math.random()*500, easing:'cubic-bezier(.2,.8,.4,1)'}).onfinish =
+        {transform:'translate(0,0) rotate(0deg) scale(1)', opacity:1},
+        {transform:'translate('+(dx*0.6)+'px,'+dy+'px) rotate('+(rot*0.6)+'deg) scale(1.15)', opacity:1, offset:0.45},
+        {transform:'translate('+dx+'px,'+(dy+560)+'px) rotate('+rot+'deg) scale(.9)', opacity:0}
+      ], {duration: 1700+Math.random()*800, easing:'cubic-bezier(.2,.8,.4,1)'}).onfinish =
         (function(el){ return function(){ el.remove(); }; })(c);
     }
   }
@@ -272,7 +278,7 @@
     setTimeout(function(){
       el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
       var r = el.getBoundingClientRect();
-      confetti(r.left + r.width/2, Math.max(60, r.top + 40), 30);
+      confetti(r.left + r.width/2, Math.max(60, r.top + 40), 70);
     }, 650);
   });
 
@@ -300,7 +306,11 @@
         opening = false;
         if (!dlg.open){
           dlg.showModal();
-          confetti(window.innerWidth/2, window.innerHeight*0.32, 40, dlg);
+          confetti(window.innerWidth/2, window.innerHeight*0.34, 80, dlg);
+          setTimeout(function(){
+            confetti(window.innerWidth*0.18, window.innerHeight*0.5, 45, dlg);
+            confetti(window.innerWidth*0.82, window.innerHeight*0.5, 45, dlg);
+          }, 260);
         }
       }, 320);
     });
