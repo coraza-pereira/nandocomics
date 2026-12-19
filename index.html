@@ -294,6 +294,25 @@
     strips.forEach(function(s){ io.observe(s); });
   } else { strips.forEach(function(s){ s.classList.add('in'); }); }
 
+  /* ---- per-comic open counter (aggregate only, once per strip per visit) ---- */
+  function countOpen(article){
+    try {
+      var slug = article.id;
+      if (!slug) return;
+      var key = 'nando-counted-' + slug;
+      try {
+        if (window.sessionStorage.getItem(key)) return;
+        window.sessionStorage.setItem(key, '1');
+      } catch (e) { /* storage unavailable: still count the open */ }
+      var payload = JSON.stringify({slug: slug});
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/api/counts', new Blob([payload], {type: 'application/json'}));
+      } else if (window.fetch) {
+        fetch('/api/counts', {method: 'POST', headers: {'content-type': 'application/json'}, body: payload, keepalive: true}).catch(function(){});
+      }
+    } catch (e) { /* counting must never break reading the comic */ }
+  }
+
   /* ---- lightbox (same as before) ---- */
   var dlg = document.getElementById('lightbox'), dlgImg = document.getElementById('lightbox-img');
   var opening = false;
@@ -302,6 +321,7 @@
     var img = article.querySelector('img');
     img.addEventListener('click', function(ev){
       if (opening || dlg.open) return;
+      countOpen(article);
       dlgImg.src = img.src; dlgImg.alt = img.alt;
       if (reducedMotion){ dlg.showModal(); return; }
       opening = true;
