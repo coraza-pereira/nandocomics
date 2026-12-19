@@ -104,6 +104,12 @@
   dialog#lightbox{border:none; padding:0; background:transparent; max-width:96vw;}
   dialog#lightbox::backdrop{background:rgba(0,0,0,.88);}
   dialog#lightbox img{max-width:96vw; max-height:90vh; width:auto; height:auto; display:block; margin:0 auto;}
+  dialog#lightbox[open] img{animation:lightbox-pop .48s cubic-bezier(.2,1.5,.4,1);}
+  @keyframes lightbox-pop{0%{transform:scale(.72) rotate(-2.5deg); opacity:0;}
+    60%{transform:scale(1.04) rotate(.6deg); opacity:1;}
+    100%{transform:scale(1) rotate(0); opacity:1;}}
+  dialog#lightbox[open]::backdrop{animation:backdrop-in .3s ease;}
+  @keyframes backdrop-in{from{opacity:0;} to{opacity:1;}}
   dialog#lightbox p{color:#fff; text-align:center; font-family:Arial,sans-serif; margin:.5rem 0 0;}
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.001s !important; animation-iteration-count:1 !important;
@@ -243,12 +249,12 @@
   });
 
   /* ---- confetti ---- */
-  function confetti(x, y, n){
+  function confetti(x, y, n, parent){
     var colors = [theme.accent, theme.accent2, theme.burst, '#2e9e5b', '#d94f70'];
     for (var i=0;i<(n||36);i++){
       var c = document.createElement('div'); c.className='confetti';
       c.style.background = pick(colors); c.style.left = x+'px'; c.style.top = y+'px';
-      document.body.appendChild(c);
+      (parent || document.body).appendChild(c);
       var dx = (Math.random()-0.5)*420, dy = -(Math.random()*260+60), rot = Math.random()*720-360;
       c.animate([
         {transform:'translate(0,0) rotate(0deg)', opacity:1},
@@ -280,10 +286,23 @@
 
   /* ---- lightbox (same as before) ---- */
   var dlg = document.getElementById('lightbox'), dlgImg = document.getElementById('lightbox-img');
+  var opening = false;
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   strips.forEach(function(article){
     var img = article.querySelector('img');
-    img.addEventListener('click', function(){
-      dlgImg.src = img.src; dlgImg.alt = img.alt; dlg.showModal();
+    img.addEventListener('click', function(ev){
+      if (opening || dlg.open) return;
+      dlgImg.src = img.src; dlgImg.alt = img.alt;
+      if (reducedMotion){ dlg.showModal(); return; }
+      opening = true;
+      article.classList.remove('flash'); void article.offsetWidth; article.classList.add('flash');
+      setTimeout(function(){
+        opening = false;
+        if (!dlg.open){
+          dlg.showModal();
+          confetti(window.innerWidth/2, window.innerHeight*0.32, 40, dlg);
+        }
+      }, 320);
     });
   });
   dlg.addEventListener('click', function(){ dlg.close(); });
