@@ -258,12 +258,26 @@
     '¿Cuál página?',
     'Estaban guardadas… en un lugar seguro.',
     'El 1 no. El 25, de pronto.',
-    'Yo no fui. La camisa tenía hambre.'
+    'Yo no fui. La camisa tenía hambre.',
+    'Por dentro, tres. Por fuera, otros tres. Ya van seis.',
+    '¿Cuál vaca? Yo soy vegetariano.',
+    '¡Claro! ¡Y es blanco de verdad!',
+    'Tranquilo. No come mucho.',
+    'Tanto permiso pa\' ni un tiro.',
+    'Esto hay que imprimirlo. Yo estoy acostumbrado a leer en libros.',
+    'El principito. Me tocó para un examen.'
   ];
   var bubble = document.getElementById('bubble'), faceWrap = document.getElementById('faceWrap');
-  var lastLine = -1;
+  var lastLine = -1, lineDeck = [];
   function say(){
-    var i; do { i = Math.floor(Math.random()*lines.length); } while (i === lastLine);
+    if (!lineDeck.length){
+      lineDeck = shuffle(lines.map(function(_, i){ return i; }));
+      if (lineDeck[lineDeck.length - 1] === lastLine && lineDeck.length > 1){
+        var t = lineDeck[0]; lineDeck[0] = lineDeck[lineDeck.length - 1];
+        lineDeck[lineDeck.length - 1] = t;
+      }
+    }
+    var i = lineDeck.pop();
     lastLine = i; bubble.textContent = lines[i];
     bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop');
   }
