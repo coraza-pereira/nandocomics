@@ -9,6 +9,7 @@
 // or its opens will not be counted.
 
 const STRIPS = [
+  { n: 19, slug: "yo-me-encargo", title: "Yo me encargo" },
   { n: 18, slug: "el-ultimo-libro", title: "El último libro" },
   { n: 17, slug: "el-primer-tiro", title: "El primer tiro" },
   { n: 16, slug: "white-elephant", title: "White Elephant" },
